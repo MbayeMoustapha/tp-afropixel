@@ -1,7 +1,6 @@
-import { ImageCardListe } from "./ImageCardList.js";
-import { Panier } from "./Panier.js";
-import pictures from "../pictures.json" with { type: "json" };
-
+import { ImageCardListe } from "./components/ImageCardList.js";
+import { Panier } from "./components/Panier.js";
+import pictures from "./data/pictures.json" with { type: "json" };
 
 const conteneurPanier = document.querySelector(".panier");
 const conteneur = document.querySelector(".articles");
@@ -18,7 +17,9 @@ logo.addEventListener("click", () => {
 });
 
 function miseAJour(id) {
-    document.getElementById(`qte-${id}`).textContent = imageCardList.trouverId(id).quantite(id);
+    document.getElementById(`qte-${id}`).textContent = imageCardList
+        .trouverId(id)
+        .quantite(id);
     conteneurPanier.innerHTML = panier.render();
 }
 

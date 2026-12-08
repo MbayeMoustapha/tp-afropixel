@@ -2,7 +2,7 @@ export class Component{
     
     constructor(props={}){
         this.props = props;
-        this.stats = {};
+        this.state = {};
         this.element = null
     }
 
@@ -44,8 +44,8 @@ export class Component{
 
     //  Modifie l'état puis redessine. Accepte un objet ou une fonction. 
     setState(partial){
-        const changes = typeof partial === 'function' ? partial(this.stats) : partial;
-        this.stats = {...this.stats, ...changes};
+        const changes = typeof partial === 'function' ? partial(this.state) : partial;
+        this.state = {...this.state, ...changes};
         this.update();
     }
 }
