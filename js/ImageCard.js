@@ -1,25 +1,12 @@
+import { Component } from "./core/Component.js";
 
-export class ImageCard {
-    constructor(id, nom, url, prix, categorie) {
-        this.id = id;
-        this.nom = nom;
-        this.url = url;
-        this.prix = prix;
-        this.categorie = categorie;
-        this.quantites = 0;
-    }
-    ajouter() {
-        this.quantites++
+export class ImageCard extends Component {
+    constructor(props) {
+        super(props);
+        this.stats = { quantite: props.initial ?? 0 };
     }
 
-    retirer() {
-        if (this.quantites > 0) this.quantites--
-    }
-    quantite() {
-        return this.quantites || 0
-    }
-
-    render() {
+    template() {
         return `
                 <article>
                     <img src="${this.url}" alt="image" width="200px" height="200px">
@@ -32,5 +19,22 @@ export class ImageCard {
                     </div>
                 </article>
             `;
+    }
+
+    bindEvents(element) {
+
+        evenement = element.querySelector(".article");
+
+        evenement.addEventListener("click", (e) => {
+            if (e.target.classList.contains("ajouter")) {
+                const id = e.target.dataset.ajouter;
+                this.stats.quantite++;
+            }
+
+            if (e.target.classList.contains("retirer")) {
+                const id = e.target.dataset.retirer;
+                if (this.stats.quantite > 0) this.stats.quantite--;
+            }
+        });
     }
 }
